@@ -4,8 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
   </head>
-  <body class="bg-gray-100">
+  <body class="bg-yellow-50">
 
     <div class="main-side-bar flex">
         <aside class="flex min-h-screen bg-green-100 w-64 shrink-0 text-3xl p-8">Flora Desk</aside>
@@ -13,8 +17,50 @@
         <div class="flex-1">
           <nav class="p-6 bg-white h-26 text-xl flex items-center">Overview</nav>
 
-        <div class="main-page bg-red-500">
-          <div class="date text-3xl">08/09/2026</div>
+        <div class="main-page p-8">
+          <div class="date text-3xl text-green-800">08/09/2026</div>
+
+          <h1 class="text-[50px] text-black p-4">Your nursery, at a glance.</h1>
+
+          <div class=" boxes grid grid-cols-4 gap-5 mt-10">
+            <div class="variaty border rounded-lg p-4 border-gray-200">
+              <h1 class="font-bold">PLANT VARIETIES</h1>
+              <div class="flex items-center justify-between">
+                <img class="h-20 w-auto" src="images/plant.png" alt="plant">
+                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+              </div>
+              <p class="font-bold">in your collection</p>
+            </div>
+
+            <div class="stock  border rounded-lg p-4 border-gray-200">
+              <h1 class="font-bold">UNITS IN STOCK</h1>
+              <div class="flex items-center justify-between">
+                <img class="h-20 w-auto" src="images/ready-stock.png" alt="stock">
+                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+              </div>
+              <p class="font-bold">across all varieties</p>
+            </div>
+
+            <div class="value border rounded-lg p-4 border-gray-200">
+              <h1 class="font-bold">STOCK VALUE</h1>
+              <div class="flex items-center justify-between">
+                <img class="h-20 w-auto" src="images/profit.png" alt="value">
+                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+              </div>
+              <p class="font-bold">at listed unit prices</p>
+            </div>
+
+            <div class="low border rounded-lg p-4 border-gray-200">
+              <h1 class="font-bold">lOW STOCK</h1>
+              <div class="flex items-center justify-between">
+                <img class="h-20 w-auto" src="images/decrease.png" alt="low-stock">
+                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+              </div>
+              <p class="font-bold">Need to restock</p>
+            </div>
+
+          </div>
+
         </div>
       </div>
     </div>
