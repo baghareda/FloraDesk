@@ -9,59 +9,254 @@
     <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
   </head>
-  <body class="bg-yellow-50">
-
-    <div class="main-side-bar flex">
-        <aside class="flex min-h-screen bg-green-100 w-64 shrink-0 text-3xl p-8">Flora Desk</aside>
-
-        <div class="flex-1">
-          <nav class="p-6 bg-white h-26 text-xl flex items-center">Overview</nav>
+  <body class="bg-[#fefae0]">
+          <div class="flex bg-[#f2e8cf] border shadow-lg border-white/20 p-4">
+            <h1 class="m-2 text-6xl text-green-800">Flora Desk</h1>
+            <img class="w-14 h-18" src="images/Green White Modern Minimal Plants Logo-2.png" alt="logo">
+          </div>
 
         <div class="main-page p-8">
-          <div class="date text-3xl text-green-800">08/09/2026</div>
+          <div id="date" class="date text-3xl text-[#31572c]">08/09/2026</div>
 
-          <h1 class="text-[50px] text-black p-4">Your nursery, at a glance.</h1>
+          <div class="flex justify-between">
+            <h1 class="text-[50px] p-4 text-[#31572c]">Your nursery, at a glance.</h1>
+            <button class="h-14 w-32 bg-green-900 text-white hover:bg-green-700 cursor-pointer border border-gray-200
+            rounded-lg mt-8">Add a plant +</button>
+          </div>
 
           <div class=" boxes grid grid-cols-4 gap-5 mt-10">
-            <div class="variaty border rounded-lg p-4 border-gray-200">
-              <h1 class="font-bold">PLANT VARIETIES</h1>
+            <div class="variaty border rounded-lg p-4 border-white/20 shadow-lg bg-[#f2e8cf]">
+              <h1 class="font-bold text-[#31572c]">PLANT VARIETIES</h1>
               <div class="flex items-center justify-between">
                 <img class="h-20 w-auto" src="images/plant.png" alt="plant">
-                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+                <h2 class="text-[50px] font-bold p-2 mr-5 text-[#31572c]">0</h2>
               </div>
-              <p class="font-bold">in your collection</p>
+              <p class="font-bold text-[#31572c]">in your collection</p>
             </div>
 
-            <div class="stock  border rounded-lg p-4 border-gray-200">
-              <h1 class="font-bold">UNITS IN STOCK</h1>
+            <div class="stock  border rounded-lg p-4 border-white/20 shadow-lg bg-[#f2e8cf]">
+              <h1 class="font-bold text-[#31572c]">UNITS IN STOCK</h1>
               <div class="flex items-center justify-between">
                 <img class="h-20 w-auto" src="images/ready-stock.png" alt="stock">
-                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+                <h2 class="text-[50px] font-bold p-2 mr-5 text-[#31572c]">0</h2>
               </div>
-              <p class="font-bold">across all varieties</p>
+              <p class="font-bold text-[#31572c]">across all varieties</p>
             </div>
 
-            <div class="value border rounded-lg p-4 border-gray-200">
-              <h1 class="font-bold">STOCK VALUE</h1>
+            <div class="value border rounded-lg p-4 border-white/20 shadow-lg bg-[#f2e8cf]">
+              <h1 class="font-bold text-[#31572c]">STOCK VALUE</h1>
               <div class="flex items-center justify-between">
                 <img class="h-20 w-auto" src="images/profit.png" alt="value">
-                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+                <h2 class="text-[50px] font-bold p-2 mr-5 text-[#31572c]">0</h2>
               </div>
-              <p class="font-bold">at listed unit prices</p>
+              <p class="font-bold text-[#31572c]">at listed unit prices</p>
             </div>
 
-            <div class="low border rounded-lg p-4 border-gray-200">
-              <h1 class="font-bold">lOW STOCK</h1>
+            <div class="low border rounded-lg p-4 border-white/20 shadow-lg bg-[#f2e8cf]">
+              <h1 class="font-bold text-[#31572c]">lOW STOCK</h1>
               <div class="flex items-center justify-between">
                 <img class="h-20 w-auto" src="images/decrease.png" alt="low-stock">
-                <h2 class="text-[50px] font-bold p-2 mr-5">0</h2>
+                <h2 class="text-[50px] font-bold p-2 mr-5 text-[#31572c]">0</h2>
               </div>
-              <p class="font-bold">Need to restock</p>
+              <p class="font-bold text-[#31572c]">Need to restock</p>
             </div>
 
           </div>
 
+
+  <section id="weather-section" class="mt-12 border border-gray-200 rounded-xl p-6 bg-[#f2e8cf] border-white/20 shadow-lg">
+
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-green-800 text-[#ecf39e]">Farm Weather</h2>
+        <p class="text-gray-500 text-[#ecf39e]">LIVE WEATHER</p>
+      </div>
+
+  
+    <form id="weather-form" class="flex gap-3 mb-8">
+
+      <input
+        id="city-input"
+        type="text"
+        placeholder="Search for a city..."
+        class="border border-green-700 rounded-lg p-3 flex-1 outline-none bg-[#fefae0]">
+
+      <button
+        type="submit"
+        class="bg-green-700 text-white rounded-lg px-6 py-3 cursor-pointer hover:bg-green-900">
+      Search
+      </button>
+
+    </form>
+
+    <div id="weather-info" class="flex flex-col gap-6">
+
+      <div>
+        <p class="text-gray-500 font-bold text-sm">CURRENT WEATHER</p>
+        <h3 id="weather-city" class="text-2xl font-bold text-green-800">Rabat</h3>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-6">
+
+        <div>
+          <h2 id="weather-temperature" class="text-6xl font-bold">--°</h2>
+          <p id="weather-condition" class="text-gray-500 mt-2">Loading weather...</p>
         </div>
+
+        <div class="flex gap-10">
+
+          <div>
+            <p class="text-gray-500">Wind</p>
+            <p id="weather-wind" class="text-xl font-bold">-- km/h</p>
+          </div>
+
+          <div>
+            <p class="text-gray-500">Rain</p>
+            <p id="weather-rain" class="text-xl font-bold">--</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bg-[#fefae0] rounded-lg p-4 border-green-700">
+        <p class="text-green-800 font-bold mb-2">PLANT CARE ADVICE</p>
+        <p id="weather-advice" class="text-gray-700">
+          Weather advice will appear here.
+        </p>
+      </div>
+    </div>
+
+    <p id="weather-loading" class="text-green-700 mt-4 hidden">
+      Loading weather...
+    </p>
+
+    <p id="weather-error" class="text-red-600 mt-4 hidden">
+      Unable to find this city. Please try again.
+    </p>
+
+  </section>
+
+
+<section id="inventory-section" class="mt-12 bg-[#f2e8cf] border rounded-lg shadow-lg">
+
+  <div class="flex items-center justify-between mb-6">
+
+    <div>
+      <h2 class="text-3xl font-bold text-green-900 ml-8 mt-6">Plant Inventory</h2>
+      <p class="text-gray-500 ml-8 p-2">Manage and track all your plants.</p>
+    </div>
+
+    <p id="low-stock-count" class="bg-red-200 text-red-800 rounded-lg p-4 m-4">
+      0 need attention
+    </p>
+
+  </div>
+
+  <div class="bg-[#fefae0] border border-white/20 shadow-lg rounded-xl p-5 m-6">
+
+    <div class="flex flex-wrap gap-4">
+
+      <input
+        id="plant-search"
+        type="text"
+        placeholder="Search plants by name..."
+        class="border border-green-800 rounded-lg p-3 flex-1"
+      >
+
+      <select id="category-filter" class="border border-green-800 rounded-xl p-3">
+        <option value="all">All categories</option>
+        <option value="Indoor">Indoor</option>
+        <option value="Aromatic">Aromatic</option>
+        <option value="Fruit tree">Fruit tree</option>
+        <option value="Succulent">Succulent</option>
+      </select>
+
+      <select id="sort-plants" class="border border-green-800 rounded-xl p-3">
+        <option value="name-asc">Name A-Z</option>
+        <option value="name-desc">Name Z-A</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="stock-asc">Stock: lowest first</option>
+      </select>
+
+    </div>
+
+  </div>
+
+  <div class="flex gap-6 border-b border-gray-200 mb-6">
+
+    <button id="all-plants" class="font-bold text-green-800 border-b-2 border-green-700 pb-3 m-3">
+      All plants
+    </button>
+
+    <button id="needs-attention" class="text-gray-500 pb-3">
+      Needs attention
+    </button>
+
+    <p id="plants-count" class="ml-auto text-gray-500 m-4">
+      Showing 0 plants
+    </p>
+
+  </div>
+
+  <div id="plants-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 m-4">
+
+    <!-- Example Plant Card -->
+    <div class="bg-[#fefae0] border border-gray-200 rounded-xl p-4 shadow-lg border-white/20">
+
+      <img
+        src="images/plant.png"
+        alt="Plant"
+        class="w-full h-48 object-cover rounded-lg"
+      >
+
+      <div class="mt-4">
+
+        <h3 class="text-xl font-bold text-green-900">Plant name</h3>
+
+        <p class="mt-3 text-green-700 font-bold">Indoor</p>
+
+        <div class="flex justify-between mt-4">
+          <p>Stock: 10 plants</p>
+          <p class="font-bold">45 DH</p>
+        </div>
+
+        <p class="text-gray-500 mt-2">Exposure: Bright light</p>
+
+        <div class="flex gap-3 mt-5">
+
+          <button class="edit-plant bg-green-700 text-white rounded-lg p-2 flex-1 cursor-pointer hover:bg-green-900">
+            Edit
+          </button>
+
+          <button class="delete-plant bg-red-500 text-white rounded-lg p-2 flex-1 cursor-pointer hover:bg-red-800">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer class="mt-12 border-t border-white/20 p-6 text-center text-gray-500 bg-[#f2e8cf] rounded-lg shadow-lg">
+
+  <p class="font-semibold text-green-800">FloraDesk</p>
+
+  <p class="text-sm mt-2">
+    Growing better, one plant at a time.
+  </p>
+
+  <p class="text-xs mt-3">
+    made with love hopping for validated soutnance
+  </p>
+
+</footer>
+
       </div>
     </div>
   </body>
