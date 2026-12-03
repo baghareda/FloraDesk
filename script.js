@@ -43,23 +43,111 @@ addplantform.addEventListener("submit", function(event) {
     newplant.price = Number(document.getElementById("new-plant-price").value);
     newplant.image = "images/Green White Modern Minimal Plants Logo-2.png";
 
-    plants.push(newplant);
+        if (addplantform.dataset.id) {
+        for (let plant of plants) {
+            if (plant.id == addplantform.dataset.id) {
+                plant.name = newplant.name;
+                plant.scientificName = newplant.scientificName;
+                plant.category = newplant.category;
+                plant.quantity = newplant.quantity;
+                plant.price = newplant.price;
+                plant.exposition = newplant.exposition;
+                plant.watering = newplant.watering;
+            }
+        }
+    } else {
+        plants.push(newplant);
+    }
+
     localStorage.setItem("plants", JSON.stringify(plants));
 
     displayplanets();
     statistics();
 
     addplantform.reset();
+    delete addplantform.dataset.id; //avoiding modyifing the previous plant (id prblm)
     addplantpopup.classList.add("hidden");
 });
 
 
 
 let plantscontainer = document.getElementById("plants-container")
+let searchbar = document.getElementById("plant-search");
+let categoryfilter = document.getElementById("category-filter");
+let sortplants = document.getElementById("sort-plants");
 
-function displayplanets() {
+function updateplanets(){
+    let filtredplants = [];
+    let search = searchbar.value.toLowerCase();
+    let category = categoryfilter.value
+
+    for (let plant of plants) {
+        if ((plant.name.toLowerCase().includes(search) || 
+        plant.scientificName.toLowerCase().includes(search)) &&
+        (category == "all" || plant.category == category))
+        {
+            filtredplants.push(plant);
+        }
+    }
+
+    if (sortplants.value == "name-asc") {
+        filtredplants.sort(function(a, b) {
+
+            let nameA = a.name.toLowerCase();
+            let nameB = b.name.toLowerCase();
+
+            if (nameA > nameB) return 1;
+            if (nameA < nameB) return -1;
+            return 0;
+        });
+    }
+
+    if (sortplants.value == "name-desc") {
+        filtredplants.sort(function(a, b) {
+
+            let nameA = a.name.toLowerCase();
+            let nameB = b.name.toLowerCase();
+
+            if (nameA > nameB) return -1;
+            if (nameA < nameB) return 1;
+            return 0;
+        });
+    }
+
+    if (sortplants.value == "price-asc") {
+        filtredplants.sort(function(a, b) {
+            if (a.price > b.price) return 1;
+            if (a.price < b.price) return -1;
+            return 0;
+        });
+    }
+
+    if (sortplants.value == "price-desc") {
+        filtredplants.sort(function(a, b) {
+            if (a.price > b.price) return -1;
+            if (a.price < b.price) return 1;
+            return 0;
+        });
+    }
+
+    if (sortplants.value == "stock-asc") {
+        filtredplants.sort(function(a, b) {
+            if (a.quantity > b.quantity) return 1;
+            if (a.quantity < b.quantity) return -1;
+            return 0;
+        });
+    }
+
+    displayplanets(filtredplants)
+}
+
+categoryfilter.addEventListener("change", updateplanets);
+sortplants.addEventListener("change", updateplanets);
+searchbar.addEventListener("input", updateplanets);
+
+function displayplanets(list = plants) {
     plantscontainer.innerHTML = "";
-    for (let plant of plants){
+    for (let plant of list){
         let plantcard = document.createElement("div")
         let plantimage = document.createElement("img")
         let plantname = document.createElement("h3")
@@ -133,8 +221,33 @@ function displayplanets() {
         plantquantity.textContent = `Stock: ${plant.quantity} plants`
         plantprice.textContent = `${plant.price} DH`
         plantexposure.textContent = `Exposure: ${plant.exposition}`
+
         editbutton.textContent = "Edit"
         deletebutton.textContent = "Delete"
+
+        editbutton.dataset.id = plant.id
+
+        editbutton.addEventListener("click", function(){
+            addplantform.dataset.id = plant.id;
+            addplantpopup.classList.remove("hidden");
+
+            document.getElementById("new-plant-name").value = plant.name;
+            document.getElementById("new-scientific-name").value = plant.scientificName;
+            document.getElementById("new-plant-category").value = plant.category;
+            document.getElementById("new-plant-stock").value = plant.quantity;
+            document.getElementById("new-plant-price").value = plant.price;
+            document.getElementById("new-plant-exposure").value = plant.exposition;
+            document.getElementById("new-plant-watering").value = plant.watering;
+        })
+
+        deletebutton.addEventListener("click", function(){
+            plants.splice(plants.indexOf(plant), 1);
+
+            localStorage.setItem("plants", JSON.stringify(plants));
+
+            displayplanets();
+            statistics();
+        })
 
         plantquantity.classList.add(
             "mt-4",
