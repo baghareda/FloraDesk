@@ -3,7 +3,7 @@ const weatherLoading = document.getElementById("weather-loading");
 const weatherError = document.getElementById("weather-error");
 
 export async function getCoordinates(city) {
-    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr`);
+    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`);
 
     const data = await res.json();
 
@@ -13,6 +13,8 @@ export async function getCoordinates(city) {
 
     return data.results[0];
 }
+
+//latitiude and lonitude to chcek the x an yof the exact place
 
 export async function getWeather(latitude, longitude) {
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code`);

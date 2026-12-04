@@ -1,6 +1,13 @@
 import { searchWeather } from "./weather.js";
 
 let plants = [];
+
+let nameRegex = /^[A-Za-zÀ-ÿ ]{2,15}$/;
+let scientificNameRegex = /^[A-Za-zÀ-ÿ -]{2,20}$/;
+let stockRegex = /^\d{1,4}$/;
+let priceRegex = /^\d{1,4}(\.\d{1,4})?$/;
+
+
 async function loadplants() {
     let savedpalnts = localStorage.getItem("plants")
     if (savedpalnts){
@@ -32,6 +39,31 @@ closepopup.addEventListener("click", function(){
 
 addplantform.addEventListener("submit", function(event) {
     event.preventDefault();
+
+    let plantname = document.getElementById("new-plant-name").value;
+    let scientificname = document.getElementById("new-scientific-name").value;
+    let stock = document.getElementById("new-plant-stock").value;
+    let price = document.getElementById("new-plant-price").value;
+
+    if (!nameRegex.test(plantname)) {
+        alert("Plant name must contain 2 to 15 letters only.");
+        return;
+    }
+
+    if (!scientificNameRegex.test(scientificname)) {
+        alert("Scientific name must contain 2 to 20 letters only.");
+        return;
+    }
+
+    if (!stockRegex.test(stock)) {
+        alert("Stock must be a positive whole number.");
+        return;
+    }
+
+    if (!priceRegex.test(price)) {
+        alert("Price must be a valid number.");
+        return;
+    }
 
     let newplant = {};
 
