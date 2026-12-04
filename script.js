@@ -1,3 +1,5 @@
+import { searchWeather } from "./weather.js";
+
 let plants = [];
 async function loadplants() {
     let savedpalnts = localStorage.getItem("plants")
@@ -317,3 +319,13 @@ function statistics(){
     document.getElementById("value").textContent = value + "DH"
     document.getElementById("low-stock").textContent = low_stock
 }
+
+//weather listner
+
+document.getElementById("weather-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const city = document.getElementById("city-input").value;
+
+    searchWeather(city);
+});
